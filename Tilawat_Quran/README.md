@@ -1,8 +1,12 @@
-# quran — التلاوات الصوتية
+# Tilawat_Quran — التلاوات الصوتية
 
 المصدر الأصلي: [Tilawat_Quran](https://github.com/ahmedtharwat20202013/Tilawat_Quran)
 
-10 ملفات MP3:
+## القرّاء
+
+### Eyad_Mohamed — إياد محمد
+
+10 ملفات MP3 بصوت القارئ إياد محمد:
 
 1. `01_سورة_الفاتحة_Tilawat_Surah_Al_Fatihah.mp3`
 2. `02_سورة_قريش_Tilawat_Surah_Quraysh.mp3`
@@ -14,3 +18,5 @@
 8. `08_سورة_الإخلاص_Tilawat_Surah_Al_Ikhlas.mp3`
 9. `09_سورة_الفلق_Tilawat_Surah_Al_Falaq.mp3`
 10. `10_سورة_الناس_Tilawat_Surah_An_Nas.mp3`
+
+> لإضافة قارئ جديد: أنشئ مجلدًا باسمه بالإنجليزية داخل `Tilawat_Quran/` وضع ملفاته فيه.
