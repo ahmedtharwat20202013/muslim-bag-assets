@@ -1,6 +1,6 @@
 # adhan — أصوات الأذان
 
-المصدر الأصلي: [adhan-audio-collection](https://github.com/ahmedtharwat20202013/adhan-audio-collection)
+المصدر الأصلي: `adhan-audio-collection` — نُقل محتواه إلى هنا بالكامل ثم حُذف المستودع القديم بعد التحقق من تطابق الملفات.
 
 - `audio/` — 245 ملف MP3 لأصوات الأذان من مؤذنين وقراء مختلفين.
 - `sources/manifest.tsv` — فهرس المصادر المرتبط بملفات الصوت.
