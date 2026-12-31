@@ -36,9 +36,9 @@ muslim-bag-assets/
 
 ```
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/01_سورة_الفاتحة_Tilawat_Surah_Al_Fatihah.mp3
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/01_Tilawat_Surah_Al_Fatihah.mp3
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/tafsir/Al-Tabari/1.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/adhan/audio/abdul_basit_abdus_samad.mp3
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/adhan/audio/Abdu_Al_Karem_Jabare.mp3
 ```
 
 ## إضافة محتوى جديد
@@ -46,3 +46,4 @@ https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ad
 1. ضع الملف في المجلد المناسب: `adhan/audio/` للأذان، `tafsir/<اسم-التفسير>/` للتفاسير، `Tilawat_Quran/Eyad_Mohamed/` للتلاوات (أو مجلد قارئ جديد داخل `Tilawat_Quran/`).
 2. حدّث `adhan/sources/manifest.tsv` عند إضافة أصوات أذان جديدة.
 3. التزم بحد GitHub البالغ 100MB لكل ملف.
+4. أسماء الملفات بالإنجليزية (ASCII) فقط — بدون عربي في اسم الملف لتجنب مشاكل الروابط.
