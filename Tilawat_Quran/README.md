@@ -20,3 +20,10 @@
 10. `10_سورة_الناس_Tilawat_Surah_An_Nas.mp3`
 
 > لإضافة قارئ جديد: أنشئ مجلدًا باسمه بالإنجليزية داخل `Tilawat_Quran/` وضع ملفاته فيه.
+
+## ملف القراء (reciters.json)
+
+ملف JSON يحتوي على قائمة القراء 243 قارئًا (298 مصحف/رواية) مع روابط السيرفرات وقوائم السور لكل مصحف — يُستدعى من التطبيق لجلب قائمة القراء والتلاوات:
+
+- Raw: `https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json`
+- CDN (jsDelivr): `https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/Tilawat_Quran/reciters.json`

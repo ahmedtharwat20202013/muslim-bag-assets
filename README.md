@@ -18,6 +18,7 @@ muslim-bag-assets/
 │   └── <التفسير>/  # 798 ملف JSON (114 ملفًا لكل تفسير)
 └── Tilawat_Quran/  # التلاوات الصوتية
     ├── README.md
+    ├── reciters.json  # قائمة القراء (243 قارئًا) — تُستدعى من التطبيق
     └── Eyad_Mohamed/  # إياد محمد — 10 ملفات MP3
 ```
 
@@ -34,6 +35,7 @@ muslim-bag-assets/
 ## أمثلة على الروابط المباشرة (Raw URLs)
 
 ```
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/01_سورة_الفاتحة_Tilawat_Surah_Al_Fatihah.mp3
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/tafsir/Al-Tabari/1.json
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/adhan/audio/abdul_basit_abdus_samad.mp3
