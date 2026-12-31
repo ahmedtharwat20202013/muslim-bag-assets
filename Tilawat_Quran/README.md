@@ -1,6 +1,6 @@
 # Tilawat_Quran — التلاوات الصوتية
 
-المصدر الأصلي: [Tilawat_Quran](https://github.com/ahmedtharwat20202013/Tilawat_Quran)
+المصدر الأصلي: `Tilawat_Quran` — نُقل محتواه إلى هنا بالكامل ثم حُذف المستودع القديم بعد التحقق من تطابق الملفات.
 
 ## القرّاء
 
