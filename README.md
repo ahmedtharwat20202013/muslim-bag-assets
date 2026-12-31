@@ -25,11 +25,11 @@ muslim-bag-assets/
 
 | المجلد في هذا المستودع | المستودع الأصلي | الوصف |
 |---|---|---|
-| [`adhan/`](adhan/) | [adhan-audio-collection](https://github.com/ahmedtharwat20202013/adhan-audio-collection) | أصوات الأذان (245 ملفًا) |
-| [`tafsir/`](tafsir/) | [quran-tafsir-data](https://github.com/ahmedtharwat20202013/quran-tafsir-data) | التفاسير القرآنية (798 ملف JSON) |
-| [Tilawat_Quran/](Tilawat_Quran/) | [Tilawat_Quran](https://github.com/ahmedtharwat20202013/Tilawat_Quran) | التلاوات الصوتية (10 ملفات) |
+| [`adhan/`](adhan/) | `adhan-audio-collection` (محذوف بعد النقل) | أصوات الأذان (245 ملفًا) |
+| [`tafsir/`](tafsir/) | `quran-tafsir-data` (محذوف بعد النقل) | التفاسير القرآنية (798 ملف JSON) |
+| [Tilawat_Quran/](Tilawat_Quran/) | `Tilawat_Quran` (محذوف بعد النقل) | التلاوات الصوتية (10 ملفات) |
 
-> المستودعات الأصلية ما زالت موجودة كما هي؛ هذا المستودع نسخة تجميعية للتنظيم والوصول الموحّد.
+> تم نقل محتوى المستودعات الأصلية الثلاثة بالكامل إلى هذا المستودع، وتم التحقق من تطابق كل ملف بهاش SHA، ثم حُذفت المستودعات القديمة. هذا المستودع هو النسخة الوحيدة والرئيسية للمحتويات.
 
 ## أمثلة على الروابط المباشرة (Raw URLs)
 
