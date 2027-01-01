@@ -9,6 +9,7 @@
 ```
 muslim-bag-assets/
 ├── README.md
+├── manifest.json / catalog.json / editions.json  # ملفات التحديثات
 ├── adhan/          # أصوات الأذان
 │   ├── README.md
 │   ├── audio/      # 245 ملف MP3
@@ -39,6 +40,27 @@ https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Ti
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/01_Tilawat_Surah_Al_Fatihah.mp3
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/tafsir/Al-Tabari/1.json
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/adhan/audio/Abdu_Al_Karem_Jabare.mp3
+```
+
+## ملفات التحديثات (Updates)
+
+ملفات JSON في جذر المستودع يستدعيها التطبيق لجلب/تحديث المحتوى:
+
+| الملف | الوصف |
+|---|---|
+| [`manifest.json`](manifest.json) | فهرس التحديثات الرئيسي — إصدارات الأقسام (التلاوات، الأذان، التفاسير) ومساراتها وروابط Raw/CDN الأساسية |
+| [`catalog.json`](catalog.json) | كتالوج أصوات الأذان — 245 صوتًا بالاسم العربي/الإنجليزي والدولة والرابط المباشر لكل ملف |
+| [`editions.json`](editions.json) | بيانات التفاسير السبعة — الاسم والمؤلف والوصف ومجلد كل تفسير |
+
+روابط الاستدعاء المباشر:
+
+```
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/manifest.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/catalog.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/editions.json
+https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/manifest.json
+https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/catalog.json
+https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/editions.json
 ```
 
 ## إضافة محتوى جديد

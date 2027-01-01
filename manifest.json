@@ -37,12 +37,12 @@
     "adhan": {
       "version": "1.0.0",
       "basePath": "adhan/audio/",
-      "catalogPath": "adhan/catalog.json"
+      "catalogPath": "catalog.json"
     },
     "tafsir": {
       "version": "1.0.0",
       "basePath": "tafsir/",
-      "catalogPath": "tafsir/editions.json"
+      "catalogPath": "editions.json"
     }
   }
 }
