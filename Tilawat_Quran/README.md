@@ -1,31 +1,35 @@
-# Tilawat_Quran — التلاوات الصوتية
+# Tilawat_Quran — التلاوات
 
-المصدر الأصلي: `Tilawat_Quran` — نُقل محتواه إلى هنا بالكامل ثم حُذف المستودع القديم بعد التحقق من تطابق الملفات.
+كل قارئ ليه مجلد باسمه بالإنجليزي جوه هنا، وجواه ملفاته وفهرس سوره.
 
-## القرّاء
+## الملفات هنا
 
-### Eyad_Mohamed — إياد محمد
+- `reciters.json` — قايمة كل القراء. الاسم العربي للقارئ هنا في خانة `name`.
+- `<اسم-القارئ>/` — مجلد القارئ، جواه ملفات `*.mp3` وملف `surahs.json` بتاعه.
 
-10 ملفات MP3 بصوت القارئ إياد محمد (أسماء الملفات بالإنجليزية لتجنب مشاكل الروابط):
+## مثال: قارئ إياد محمد
 
-1. `01_Tilawat_Surah_Al_Fatihah.mp3` — سورة الفاتحة
-2. `02_Tilawat_Surah_Quraysh.mp3` — سورة قريش
-3. `03_Tilawat_Surah_Al_Maun.mp3` — سورة الماعون
-4. `04_Tilawat_Surah_Al_Kawthar.mp3` — سورة الكوثر
-5. `05_Tilawat_Surah_Al_Kafirun.mp3` — سورة الكافرون
-6. `06_Tilawat_Surah_An_Nasr.mp3` — سورة النصر
-7. `07_Tilawat_Surah_Al_Masad.mp3` — سورة المسد
-8. `08_Tilawat_Surah_Al_Ikhlas.mp3` — سورة الإخلاص
-9. `09_Tilawat_Surah_Al_Falaq.mp3` — سورة الفلق
-10. `10_Tilawat_Surah_An_Nas.mp3` — سورة الناس
+- المجلد: `Eyad_Mohamed/`
+- فهرس السور: `Eyad_Mohamed/surahs.json`
+- رابط الفهرس: https://muslim-bag-assets.pages.dev/Tilawat_Quran/Eyad_Mohamed/surahs.json
 
-> لإضافة قارئ جديد: أنشئ مجلدًا باسمه بالإنجليزية داخل `Tilawat_Quran/` وضع ملفاته فيه.
+---
 
-## ملف القراء (reciters.json)
+## عاوز تضيف سورة جديدة لقارئ موجود؟
 
-ملف JSON يحتوي على قائمة القراء 243 قارئًا (298 مصحف/رواية) مع روابط السيرفرات وقوائم السور لكل مصحف — يُستدعى من التطبيق لجلب قائمة القراء والتلاوات:
+1. سمّي ملف السورة بالإنجليزي: `11_Tilawat_Surah_Al_Mulk.mp3`
+2. ارفعه في مجلد القارئ (مثلاً `Eyad_Mohamed/`).
+3. افتح `surahs.json` بتاع القارئ، وزوّد سطر: `"67": "11_Tilawat_Surah_Al_Mulk.mp3"` (الرقم هو رقم السورة في المصحف).
+4. احفظ. خلاص — الرقم في `manifest.json` هيزيد لوحده.
 
-- Raw: `https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json`
-- CDN (jsDelivr): `https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/Tilawat_Quran/reciters.json`
+## عاوز تضيف قارئ جديد؟
 
-> ملحوظة: أسماء ملفات التلاوات والأذان أصبحت بالإنجليزية بالكامل (ASCII) في هذا المستودع لتجنب مشاكل الترميز والروابط. أسماء السور والمؤذنين العربية تظهر في واجهة التطبيق من بيانات العرض، وليست جزءًا من اسم الملف.
+1. اعمل مجلد جديد باسمه بالإنجليزي، مثلاً: `Maher_Al_Muaiqly/`
+2. ارفع جواه ملفات السور + ملف `surahs.json` بنفس صيغة إياد.
+3. افتح `reciters.json` وزوّد القارئ الجديد (الاسم العربي في خانة `name`).
+
+## عاوز تحذف سورة أو قارئ؟
+
+1. احذف الملف (أو المجلد كله) من GitHub.
+2. امسح سطره من `surahs.json` (أو من `reciters.json` لو قارئ كامل).
+3. احفظ. الرقم هيزيد لوحده والتطبيق هيحدّث نفسه.

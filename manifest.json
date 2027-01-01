@@ -15,34 +15,16 @@
     },
     "eyadMohamed": {
       "version": "1.0.0",
-      "id": 1,
-      "name": "القارئ إياد محمد",
-      "letter": "إ",
-      "isFeatured": true,
-      "moshafName": "تلاوات خاشعة - حفص عن عاصم",
-      "basePath": "Tilawat_Quran/Eyad_Mohamed/",
-      "surahs": {
-        "1": "01_Tilawat_Surah_Al_Fatihah.mp3",
-        "106": "02_Tilawat_Surah_Quraysh.mp3",
-        "107": "03_Tilawat_Surah_Al_Maun.mp3",
-        "108": "04_Tilawat_Surah_Al_Kawthar.mp3",
-        "109": "05_Tilawat_Surah_Al_Kafirun.mp3",
-        "110": "06_Tilawat_Surah_An_Nasr.mp3",
-        "111": "07_Tilawat_Surah_Al_Masad.mp3",
-        "112": "08_Tilawat_Surah_Al_Ikhlas.mp3",
-        "113": "09_Tilawat_Surah_Al_Falaq.mp3",
-        "114": "10_Tilawat_Surah_An_Nas.mp3"
-      }
+      "path": "Tilawat_Quran/Eyad_Mohamed/surahs.json",
+      "basePath": "Tilawat_Quran/Eyad_Mohamed/"
     },
     "adhan": {
       "version": "1.0.0",
-      "basePath": "adhan/audio/",
-      "catalogPath": "catalog.json"
+      "catalogPath": "adhan/catalog.json"
     },
     "tafsir": {
       "version": "1.0.0",
-      "basePath": "tafsir/",
-      "catalogPath": "editions.json"
+      "catalogPath": "tafsir/editions.json"
     }
   }
 }

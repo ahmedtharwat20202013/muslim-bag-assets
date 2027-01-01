@@ -1,93 +1,64 @@
 # muslim-bag-assets
 
-المستودع الرئيسي لمحتويات التطبيق — Main Repository
+المستودع الرئيسي لمحتويات تطبيق Muslim Bag — كل حاجة في مكانها، وكل قسم مستقل.
 
-> تجميع موحّد لمحتويات تطبيق Muslim Bag في مستودع واحد، بدلاً من ثلاثة مستودعات منفصلة.
-
-## البنية
+## خريطة المستودع
 
 ```
 muslim-bag-assets/
-├── README.md
-├── manifest.json / catalog.json / editions.json  # ملفات التحديثات
-├── adhan/          # أصوات الأذان
+├── README.md                  ← انت هنا (الخريطة العامة)
+├── manifest.json              ← فهرس الإصدارات (التطبيق بيقراه عشان يعرف إن في تحديث)
+├── catalog.json               ← نسخة توافق قديمة (الأصلية جوه adhan/catalog.json) — سيبها زي ما هي
+├── editions.json              ← نسخة توافق قديمة (الأصلية جوه tafsir/editions.json) — سيبها زي ما هي
+│
+├── Tilawat_Quran/             ← التلاوات
 │   ├── README.md
-│   ├── audio/      # 245 ملف MP3
-│   └── sources/    # manifest.tsv — فهرس المصادر
-├── tafsir/         # التفاسير القرآنية
+│   ├── reciters.json          ← قايمة القراء (الاسم العربي هنا)
+│   └── Eyad_Mohamed/          ← إياد محمد
+│       ├── surahs.json        ← سور إياد (رقم السورة ← اسم الملف)
+│       └── *.mp3
+│
+├── adhan/                     ← أصوات الأذان
 │   ├── README.md
-│   └── <التفسير>/  # 798 ملف JSON (114 ملفًا لكل تفسير)
-└── Tilawat_Quran/  # التلاوات الصوتية
+│   ├── catalog.json           ← كتالوج الأذان (الاسم العربي والدولة والرابط لكل صوت)
+│   └── audio/                 ← ملفات MP3
+│
+└── tafsir/                    ← التفاسير
     ├── README.md
-    ├── reciters.json  # قائمة القراء (243 قارئًا) — تُستدعى من التطبيق
-    └── Eyad_Mohamed/  # إياد محمد — 10 ملفات MP3
+    ├── editions.json          ← بيانات التفاسير (الاسم والمؤلف والوصف)
+    └── <اسم-التفسير>/         ← 1.json لحد 114.json
 ```
 
-## المصادر الأصلية
+## أهم قاعدة: اسم الملف إنجليزي بس
 
-| المجلد في هذا المستودع | المستودع الأصلي | الوصف |
-|---|---|---|
-| [`adhan/`](adhan/) | `adhan-audio-collection` (محذوف بعد النقل) | أصوات الأذان (245 ملفًا) |
-| [`tafsir/`](tafsir/) | `quran-tafsir-data` (محذوف بعد النقل) | التفاسير القرآنية (798 ملف JSON) |
-| [Tilawat_Quran/](Tilawat_Quran/) | `Tilawat_Quran` (محذوف بعد النقل) | التلاوات الصوتية (10 ملفات) |
+- اسم أي ملف ترفعه يكون إنجليزي وحروف وأرقام بس، ممنوع عربي في اسم الملف.
+- الاسم العربي اللي هيظهر جوه البرنامج بيتحط جوه ملف الـJSON بتاع القسم، مش في اسم الملف.
+- شرح كل قسم وخطوات الإضافة والحذف موجود في الـREADME جوه مجلد القسم نفسه.
 
-> تم نقل محتوى المستودعات الأصلية الثلاثة بالكامل إلى هذا المستودع، وتم التحقق من تطابق كل ملف بهاش SHA، ثم حُذفت المستودعات القديمة. هذا المستودع هو النسخة الوحيدة والرئيسية للمحتويات.
+## روابط التطبيق
 
-## أمثلة على الروابط المباشرة (Raw URLs)
-
+القاعدة الأساسية (Cloudflare):
 ```
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/01_Tilawat_Surah_Al_Fatihah.mp3
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/tafsir/Al-Tabari/1.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/adhan/audio/Abdu_Al_Karem_Jabare.mp3
+https://muslim-bag-assets.pages.dev/
 ```
 
-## ملفات التحديثات (Updates)
-
-ملفات JSON في جذر المستودع يستدعيها التطبيق لجلب/تحديث المحتوى:
-
-| الملف | الوصف |
-|---|---|
-| [`manifest.json`](manifest.json) | فهرس التحديثات الرئيسي — إصدارات الأقسام (التلاوات، الأذان، التفاسير) ومساراتها وروابط Raw/CDN الأساسية |
-| [`catalog.json`](catalog.json) | كتالوج أصوات الأذان — 245 صوتًا بالاسم العربي/الإنجليزي والدولة والرابط المباشر لكل ملف |
-| [`editions.json`](editions.json) | بيانات التفاسير السبعة — الاسم والمؤلف والوصف ومجلد كل تفسير |
-
-روابط الاستدعاء المباشر:
-
-```
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/manifest.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/catalog.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/editions.json
-https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/manifest.json
-https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/catalog.json
-https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/editions.json
-```
-
-## رابط Cloudflare Pages (الأساسي للتطبيق)
-
-النشر الرئيسي للمحتوى على Cloudflare Pages — يُستخدم كقاعدة روابط للتطبيق (أسرع من GitHub Raw):
-
-```
-https://muslim-bag-assets.pages.dev
-```
-
-أمثلة:
-
+ملفات التحديثات:
 ```
 https://muslim-bag-assets.pages.dev/manifest.json
-https://muslim-bag-assets.pages.dev/catalog.json
-https://muslim-bag-assets.pages.dev/editions.json
+https://muslim-bag-assets.pages.dev/adhan/catalog.json
+https://muslim-bag-assets.pages.dev/tafsir/editions.json
 https://muslim-bag-assets.pages.dev/Tilawat_Quran/reciters.json
-https://muslim-bag-assets.pages.dev/Tilawat_Quran/Eyad_Mohamed/01_Tilawat_Surah_Al_Fatihah.mp3
-https://muslim-bag-assets.pages.dev/adhan/audio/Abdu_Al_Karem_Jabare.mp3
-https://muslim-bag-assets.pages.dev/tafsir/Al-Tabari/1.json
+https://muslim-bag-assets.pages.dev/Tilawat_Quran/Eyad_Mohamed/surahs.json
 ```
 
-> ملحوظة: روابط النشر الفرعية مثل `https://982052d3.muslim-bag-assets.pages.dev` تتغير مع كل نشر، والدومين الثابت `muslim-bag-assets.pages.dev` هو الرابط الدائم الذي يُستخدم في التطبيق. جذر الدومين `/` يرجع 404 لعدم وجود `index.html` (مستودع أصول فقط، والوصول يكون بالمسارات المباشرة).
+ونسخ احتياطية على GitHub Raw وjsDelivr بنفس المسارات (استبدل الدومين بـ `https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/`).
 
-## إضافة محتوى جديد
+## رقم الإصدار بيزيد لوحده
 
-1. ضع الملف في المجلد المناسب: `adhan/audio/` للأذان، `tafsir/<اسم-التفسير>/` للتفاسير، `Tilawat_Quran/Eyad_Mohamed/` للتلاوات (أو مجلد قارئ جديد داخل `Tilawat_Quran/`).
-2. حدّث `adhan/sources/manifest.tsv` عند إضافة أصوات أذان جديدة.
-3. التزم بحد GitHub البالغ 100MB لكل ملف.
-4. أسماء الملفات بالإنجليزية (ASCII) فقط — بدون عربي في اسم الملف لتجنب مشاكل الروابط.
+فيه GitHub Action اسمه **Bump manifest version** شغال تلقائيًا: أي إضافة أو حذف أو تعديل في المحتوى بيزوّد رقم الإصدار في `manifest.json` لوحده، فالتطبيق يكتشف التحديث. انت مش محتاج تعدّل أي رقم بإيدك.
+
+## تحذير مهم
+
+أوعى تمسح أو تنقل الملفات دي من مكانها:
+`manifest.json`، `adhan/catalog.json`، `tafsir/editions.json`، `Tilawat_Quran/reciters.json`، `Tilawat_Quran/Eyad_Mohamed/surahs.json`
+دول اللي التطبيق بيقرأ منهم.

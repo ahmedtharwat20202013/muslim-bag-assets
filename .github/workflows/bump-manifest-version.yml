@@ -11,6 +11,8 @@ on:
       - "manifest.json"
       - ".github/workflows/**"
       - "README.md"
+      - "catalog.json"
+      - "editions.json"
 
 permissions:
   contents: write
@@ -53,15 +55,17 @@ jobs:
               sys.exit(0)
 
           def section_for(path):
-              if path.startswith("Tilawat_Quran/") and path.endswith("reciters.json"):
-                  return "reciters"
+              # Eyad surahs index and audio files
               if path.startswith("Tilawat_Quran/Eyad_Mohamed/"):
                   return "eyadMohamed"
+              # All other Tilawat_Quran (reciters.json, other reciters)
               if path.startswith("Tilawat_Quran/"):
                   return "reciters"
-              if path.startswith("adhan/") or path == "catalog.json":
+              # Adhan: everything under adhan/ (audio + catalog.json)
+              if path.startswith("adhan/"):
                   return "adhan"
-              if path.startswith("tafsir/") or path == "editions.json":
+              # Tafsir: everything under tafsir/ (folders + editions.json)
+              if path.startswith("tafsir/"):
                   return "tafsir"
               return None
 
