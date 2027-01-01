@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "updatedAt": "2027-01-01",
   "repo": "https://github.com/ahmedtharwat20202013/muslim-bag-assets",
   "branch": "main",
@@ -10,20 +10,20 @@
   },
   "assets": {
     "reciters": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "path": "Tilawat_Quran/reciters.json"
     },
     "eyadMohamed": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "path": "Tilawat_Quran/Eyad_Mohamed/surahs.json",
       "basePath": "Tilawat_Quran/Eyad_Mohamed/"
     },
     "adhan": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "catalogPath": "adhan/catalog.json"
     },
     "tafsir": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "catalogPath": "tafsir/editions.json"
     }
   }
