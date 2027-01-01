@@ -4,6 +4,7 @@ name: Bump manifest version
 # (إضافة/حذف/تعديل ملفات)، عشان التطبيق يكتشف التحديث ويكسر الكاش القديم.
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths-ignore:
