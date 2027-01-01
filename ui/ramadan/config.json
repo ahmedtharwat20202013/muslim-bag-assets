@@ -1,0 +1,20 @@
+{
+  "theme": "ramadan",
+  "nameAr": "ثيم رمضان",
+  "enabled": false,
+  "colors": {
+    "primary": "#0B3D2E",
+    "accent": "#C9A227",
+    "background": "#FFF8E7",
+    "text": "#1A1A1A"
+  },
+  "images": {
+    "background": "",
+    "headerBanner": "",
+    "lantern": ""
+  },
+  "texts": {
+    "greeting": "رمضان كريم",
+    "subtitle": "تقبل الله منا ومنكم صالح الأعمال"
+  }
+}

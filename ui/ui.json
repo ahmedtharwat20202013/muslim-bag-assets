@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "activeTheme": "default",
+  "themes": {
+    "default": {
+      "nameAr": "الواجهة العادية",
+      "description": "واجهة التطبيق العادية طول السنة"
+    },
+    "ramadan": {
+      "nameAr": "ثيم رمضان",
+      "description": "واجهة رمضان — الألوان والصور والزينة. فعّلها في رمضان وارجع للعادية بعد العيد",
+      "config": "ui/ramadan/config.json",
+      "assetsPath": "ui/ramadan/"
+    },
+    "eid": {
+      "nameAr": "ثيم العيد",
+      "description": "واجهة العيد — تُفعَّل أيام العيد فقط",
+      "config": "ui/eid/config.json",
+      "assetsPath": "ui/eid/"
+    }
+  }
+}

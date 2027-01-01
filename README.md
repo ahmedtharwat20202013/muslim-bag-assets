@@ -21,6 +21,12 @@ muslim-bag-assets/
 │   ├── catalog.json           ← كتالوج الأذان (الاسم العربي والدولة والرابط لكل صوت)
 │   └── audio/                 ← ملفات MP3
 │
+├── ui/                        ← تحديثات واجهة التطبيق (ثيم رمضان والعيد)
+│   ├── README.md
+│   ├── ui.json                ← فهرس الثيمات والثيم المفعّل دلوقتي
+│   ├── ramadan/               ← ثيم رمضان (config.json + صور)
+│   └── eid/                   ← ثيم العيد (config.json + صور)
+│
 └── tafsir/                    ← التفاسير
     ├── README.md
     ├── editions.json          ← بيانات التفاسير (الاسم والمؤلف والوصف)
@@ -47,6 +53,8 @@ https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ad
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/tafsir/editions.json
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/surahs.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ui/ui.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ui/ramadan/config.json
 ```
 
 ونسخة احتياطية على jsDelivr بنفس المسارات (استبدل الدومين بـ `https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/`).
@@ -58,5 +66,5 @@ https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Ti
 ## تحذير مهم
 
 أوعى تمسح أو تنقل الملفات دي من مكانها:
-`manifest.json`، `adhan/catalog.json`، `tafsir/editions.json`، `Tilawat_Quran/reciters.json`، `Tilawat_Quran/Eyad_Mohamed/surahs.json`
+`manifest.json`، `adhan/catalog.json`، `tafsir/editions.json`، `Tilawat_Quran/reciters.json`، `Tilawat_Quran/Eyad_Mohamed/surahs.json`، `ui/ui.json`
 دول اللي التطبيق بيقرأ منهم.

@@ -68,6 +68,9 @@ jobs:
               # Tafsir: everything under tafsir/ (folders + editions.json)
               if path.startswith("tafsir/"):
                   return "tafsir"
+              # UI themes: everything under ui/ (ui.json, ramadan/, eid/, ...)
+              if path.startswith("ui/"):
+                  return "ui"
               return None
 
           sections = sorted({s for p in changed if (s := section_for(p))})
