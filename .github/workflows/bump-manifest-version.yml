@@ -68,8 +68,8 @@ jobs:
               # Tafsir: everything under tafsir/ (folders + editions.json)
               if path.startswith("tafsir/"):
                   return "tafsir"
-              # UI themes: everything under ui/ (ui.json, ramadan/, eid/, ...)
-              if path.startswith("ui/"):
+              # UI themes: everything under theme/ (ui-theme.json, presets/, images/) or legacy ui/
+              if path.startswith("theme/") or path.startswith("ui/"):
                   return "ui"
               return None
 
