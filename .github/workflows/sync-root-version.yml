@@ -1,0 +1,116 @@
+name: Sync root version from sub-versions
+
+# لو غيّرت أي رقم فرعي تحت في manifest.json بإيدك، الأكشن ده هيزوّد الرقم الرئيسي فوق تلقائيًا.
+# كمان بيشتغل بعد أكشن bump-manifest-version عشان الرقم الرئيسي يفضل متزامن دايمًا.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "manifest.json"
+  workflow_run:
+    workflows: ["Bump manifest version"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-root-version
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Detect sub-version changes and bump root version
+        run: |
+          python3 - << 'PYEOF'
+          import json, subprocess, sys
+
+          def bump(v):
+              try:
+                  parts = str(v).split(".")
+                  parts[-1] = str(int(parts[-1]) + 1)
+                  return ".".join(parts)
+              except Exception:
+                  return "1.0.1"
+
+          def sub_versions(m):
+              assets = m.get("assets", {})
+              return {k: str(v.get("version","")) for k,v in assets.items() if isinstance(v, dict) and "version" in v}
+
+          # --- هل اتغيرت الأرقام الفرعية في آخر commit؟ ---
+          changed_sub = False
+          try:
+              before = subprocess.run(["git","show","HEAD~1:manifest.json"], capture_output=True, text=True)
+              after = subprocess.run(["git","show","HEAD:manifest.json"], capture_output=True, text=True)
+              if before.returncode == 0 and after.returncode == 0:
+                  b = sub_versions(json.loads(before.stdout))
+                  a = sub_versions(json.loads(after.stdout))
+                  diffs = {k: (b.get(k), a.get(k)) for k in set(b)|set(a) if b.get(k) != a.get(k)}
+                  print("Sub-version changes:", diffs if diffs else "none")
+                  changed_sub = bool(diffs)
+              else:
+                  print("Could not read previous manifest; treating as change.")
+                  changed_sub = True
+          except Exception as e:
+              print("Detection error:", e)
+              changed_sub = True
+
+          with open("manifest.json", encoding="utf-8") as f:
+              m = json.load(f)
+
+          subs = sub_versions(m)
+          print("Current sub-versions:", subs)
+          print("Root version before:", m.get("version"))
+
+          # --- هل الرقم الرئيسي متأخر عن الأرقام الفرعية؟ ---
+          def root_key(v):
+              try:
+                  return tuple(int(x) for x in str(v).split("."))
+              except Exception:
+                  return (0,)
+
+          root = str(m.get("version","1.0.0"))
+          # أكبر رقم فرعي
+          max_sub = None
+          for v in subs.values():
+              k = root_key(v)
+              if max_sub is None or k > root_key(max_sub):
+                  max_sub = v
+          root_behind = max_sub is not None and root_key(root) < root_key(max_sub)
+
+          if changed_sub or root_behind:
+              # زوّد الرقم الرئيسي، وخليه على الأقل مساوي لأكبر رقم فرعي + زيادة
+              candidate = bump(root)
+              if max_sub is not None and root_key(candidate) < root_key(max_sub):
+                  candidate = bump(max_sub)
+              m["version"] = candidate
+              print(f"Bumping root: {root} -> {candidate} (changed_sub={changed_sub}, root_behind={root_behind})")
+              with open("manifest.json","w",encoding="utf-8") as f:
+                  json.dump(m, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+          else:
+              print("No sub-version change and root is in sync. Nothing to do.")
+          PYEOF
+
+      - name: Commit root version sync
+        run: |
+          if git diff --quiet -- manifest.json; then
+            echo "No root version change to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "auto: sync root version from sub-versions [skip ci]"
+          git push
