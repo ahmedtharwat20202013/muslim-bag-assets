@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.9",
+  "version": "1.0.10",
   "updatedAt": "2027-01-01",
   "repo": "https://github.com/ahmedtharwat20202013/muslim-bag-assets",
   "branch": "main",
@@ -27,7 +27,7 @@
       "catalogPath": "tafsir/editions.json"
     },
     "ui": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "path": "theme/ui-theme.json",
       "basePath": "theme/"
     }
