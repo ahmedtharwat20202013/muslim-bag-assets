@@ -8,8 +8,6 @@
 muslim-bag-assets/
 ├── README.md                  ← انت هنا (الخريطة العامة)
 ├── manifest.json              ← فهرس الإصدارات (التطبيق بيقراه عشان يعرف إن في تحديث)
-├── catalog.json               ← نسخة توافق قديمة (الأصلية جوه adhan/catalog.json) — سيبها زي ما هي
-├── editions.json              ← نسخة توافق قديمة (الأصلية جوه tafsir/editions.json) — سيبها زي ما هي
 │
 ├── Tilawat_Quran/             ← التلاوات
 │   ├── README.md
