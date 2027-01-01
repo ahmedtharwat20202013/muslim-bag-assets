@@ -1,0 +1,21 @@
+{
+  "id": "eid-adha",
+  "occasionName": "عيد الأضحى المبارك",
+  "greeting": "عيد أضحى مبارك • الله أكبر ولله الحمد",
+  "colors": {
+    "bgBase": "#140D05",
+    "surfaceRaised": "rgba(42, 28, 12, 0.82)",
+    "surfaceOverlay": "rgba(24, 15, 6, 0.95)",
+    "goldAccent": "#E5B449",
+    "goldBright": "#FFE082",
+    "glowPrimary": "rgba(229, 180, 73, 0.15)",
+    "glowSecondary": "rgba(217, 119, 6, 0.10)"
+  },
+  "banner": {
+    "enabled": true,
+    "emoji": "🕋",
+    "badge": "أيام عشر ذي الحجة والعيد",
+    "title": "عيد أضحى مبارك وكل عام وأنتم بخير",
+    "subtitle": "الله أكبر الله أكبر لا إله إلا الله، الله أكبر الله أكبر ولله الحمد"
+  }
+}

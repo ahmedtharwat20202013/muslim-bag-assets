@@ -1,0 +1,18 @@
+{
+  "id": "default",
+  "occasionName": "الافتراضي",
+  "greeting": "أهلاً ومرحباً بك يا أخي المسلم",
+  "colors": {
+    "bgBase": "#011209",
+    "surfaceRaised": "rgba(2, 34, 18, 0.78)",
+    "surfaceOverlay": "rgba(1, 24, 13, 0.94)",
+    "goldAccent": "#D4AF37",
+    "goldBright": "#FFDF00",
+    "glowPrimary": "rgba(212, 175, 55, 0.06)",
+    "glowSecondary": "rgba(16, 185, 129, 0.06)"
+  },
+  "banner": {
+    "enabled": false,
+    "title": ""
+  }
+}

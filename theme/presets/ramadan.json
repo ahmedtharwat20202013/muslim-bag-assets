@@ -1,0 +1,30 @@
+{
+  "id": "ramadan",
+  "occasionName": "رمضان مبارك",
+  "greeting": "رمضان مبارك يا أخي المسلم",
+  "colors": {
+    "bgBase": "#041912",
+    "surfaceRaised": "rgba(6, 40, 26, 0.84)",
+    "surfaceOverlay": "rgba(3, 24, 16, 0.95)",
+    "goldAccent": "#E5C158",
+    "goldBright": "#FFE58F",
+    "glowPrimary": "rgba(229, 193, 88, 0.14)",
+    "glowSecondary": "rgba(16, 185, 129, 0.09)"
+  },
+  "decorations": {
+    "ramadanHeader": true,
+    "arabesqueCards": true,
+    "goldenGlow": true,
+    "ramadanFastingLabels": true
+  },
+  "assets": {
+    "header1": "https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/theme/images/header1.png",
+    "header2": "https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/theme/images/header2.png",
+    "header3": "https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/theme/images/header3.png",
+    "rim": "https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/theme/images/rim.png"
+  },
+  "banner": {
+    "enabled": false,
+    "title": ""
+  }
+}

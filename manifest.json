@@ -27,9 +27,9 @@
       "catalogPath": "tafsir/editions.json"
     },
     "ui": {
-      "version": "1.0.1",
-      "path": "ui/ui.json",
-      "basePath": "ui/"
+      "version": "1.0.0",
+      "path": "theme/ui-theme.json",
+      "basePath": "theme/"
     }
   }
 }

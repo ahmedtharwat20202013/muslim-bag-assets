@@ -21,11 +21,10 @@ muslim-bag-assets/
 │   ├── catalog.json           ← كتالوج الأذان (الاسم العربي والدولة والرابط لكل صوت)
 │   └── audio/                 ← ملفات MP3
 │
-├── ui/                        ← تحديثات واجهة التطبيق (ثيم رمضان والعيد)
-│   ├── README.md
-│   ├── ui.json                ← فهرس الثيمات والثيم المفعّل دلوقتي
-│   ├── ramadan/               ← ثيم رمضان (config.json + صور)
-│   └── eid/                   ← ثيم العيد (config.json + صور)
+├── theme/                     ← ثيمات واجهة التطبيق (رمضان والعيد) — تُفعَّل من GitHub
+│   ├── ui-theme.json          ← الثيم الافتراضي + جدول الاكتشاف الهجري التلقائي
+│   ├── presets/               ← default و ramadan و eid-fitr و eid-adha
+│   └── images/                ← صور الهيدر والإطار (header1/2/3 و rim)
 │
 └── tafsir/                    ← التفاسير
     ├── README.md
@@ -53,8 +52,8 @@ https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ad
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/tafsir/editions.json
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json
 https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/surahs.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ui/ui.json
-https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ui/ramadan/config.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/theme/ui-theme.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/theme/presets/ramadan.json
 ```
 
 ونسخة احتياطية على jsDelivr بنفس المسارات (استبدل الدومين بـ `https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/`).
@@ -66,5 +65,5 @@ https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/ui
 ## تحذير مهم
 
 أوعى تمسح أو تنقل الملفات دي من مكانها:
-`manifest.json`، `adhan/catalog.json`، `tafsir/editions.json`، `Tilawat_Quran/reciters.json`، `Tilawat_Quran/Eyad_Mohamed/surahs.json`، `ui/ui.json`
+`manifest.json`، `adhan/catalog.json`، `tafsir/editions.json`، `Tilawat_Quran/reciters.json`، `Tilawat_Quran/Eyad_Mohamed/surahs.json`، `theme/ui-theme.json`
 دول اللي التطبيق بيقرأ منهم.
