@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "updatedAt": "2027-01-01",
   "repo": "https://github.com/ahmedtharwat20202013/muslim-bag-assets",
   "branch": "main",
@@ -10,7 +10,7 @@
   },
   "assets": {
     "reciters": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "path": "Tilawat_Quran/reciters.json"
     },
     "eyadMohamed": {
