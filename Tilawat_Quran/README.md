@@ -11,7 +11,7 @@
 
 - المجلد: `Eyad_Mohamed/`
 - فهرس السور: `Eyad_Mohamed/surahs.json`
-- رابط الفهرس: https://muslim-bag-assets.pages.dev/Tilawat_Quran/Eyad_Mohamed/surahs.json
+- رابط الفهرس: https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/surahs.json
 
 ---
 

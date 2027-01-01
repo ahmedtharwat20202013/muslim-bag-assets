@@ -35,21 +35,21 @@ muslim-bag-assets/
 
 ## روابط التطبيق
 
-القاعدة الأساسية (Cloudflare):
+القاعدة الأساسية (GitHub Raw):
 ```
-https://muslim-bag-assets.pages.dev/
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/
 ```
 
 ملفات التحديثات:
 ```
-https://muslim-bag-assets.pages.dev/manifest.json
-https://muslim-bag-assets.pages.dev/adhan/catalog.json
-https://muslim-bag-assets.pages.dev/tafsir/editions.json
-https://muslim-bag-assets.pages.dev/Tilawat_Quran/reciters.json
-https://muslim-bag-assets.pages.dev/Tilawat_Quran/Eyad_Mohamed/surahs.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/manifest.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/adhan/catalog.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/tafsir/editions.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/reciters.json
+https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/Tilawat_Quran/Eyad_Mohamed/surahs.json
 ```
 
-ونسخ احتياطية على GitHub Raw وjsDelivr بنفس المسارات (استبدل الدومين بـ `https://raw.githubusercontent.com/ahmedtharwat20202013/muslim-bag-assets/main/`).
+ونسخة احتياطية على jsDelivr بنفس المسارات (استبدل الدومين بـ `https://cdn.jsdelivr.net/gh/ahmedtharwat20202013/muslim-bag-assets@main/`).
 
 ## رقم الإصدار بيزيد لوحده
 
