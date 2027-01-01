@@ -1,0 +1,101 @@
+name: Bump manifest version
+
+# يزوّد رقم الإصدار في manifest.json تلقائيًا مع أي تغيير في المحتوى
+# (إضافة/حذف/تعديل ملفات)، عشان التطبيق يكتشف التحديث ويكسر الكاش القديم.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "manifest.json"
+      - ".github/workflows/**"
+      - "README.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-manifest-version
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Detect changed sections and bump versions
+        run: |
+          python3 - << 'PYEOF'
+          import json, subprocess, sys
+
+          def bump(v):
+              try:
+                  parts = str(v).split(".")
+                  parts[-1] = str(int(parts[-1]) + 1)
+                  return ".".join(parts)
+              except Exception:
+                  return "1.0.1"
+
+          # الملفات المتغيرة في آخر commit
+          out = subprocess.run(
+              ["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+              capture_output=True, text=True)
+          changed = [l.strip() for l in out.stdout.splitlines() if l.strip()]
+          print("Changed files:", changed)
+          if not changed:
+              print("No changes detected.")
+              sys.exit(0)
+
+          def section_for(path):
+              if path.startswith("Tilawat_Quran/") and path.endswith("reciters.json"):
+                  return "reciters"
+              if path.startswith("Tilawat_Quran/Eyad_Mohamed/"):
+                  return "eyadMohamed"
+              if path.startswith("Tilawat_Quran/"):
+                  return "reciters"
+              if path.startswith("adhan/") or path == "catalog.json":
+                  return "adhan"
+              if path.startswith("tafsir/") or path == "editions.json":
+                  return "tafsir"
+              return None
+
+          sections = sorted({s for p in changed if (s := section_for(p))})
+          print("Sections to bump:", sections)
+
+          with open("manifest.json", encoding="utf-8") as f:
+              m = json.load(f)
+
+          bumped = []
+          for s in sections:
+              if s in m.get("assets", {}):
+                  old = m["assets"][s].get("version", "1.0.0")
+                  new = bump(old)
+                  m["assets"][s]["version"] = new
+                  bumped.append(f"{s}: {old} -> {new}")
+
+          old_root = m.get("version", "1.0.0")
+          m["version"] = bump(old_root)
+          bumped.append(f"root: {old_root} -> {m['version']}")
+
+          with open("manifest.json", "w", encoding="utf-8") as f:
+              json.dump(m, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("Bumped:", "; ".join(bumped))
+          PYEOF
+
+      - name: Commit version bump
+        run: |
+          if git diff --quiet -- manifest.json; then
+            echo "No version change to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "auto: bump manifest version [skip ci]"
+          git push
